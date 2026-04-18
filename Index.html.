@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="JP Work"/>
+  <meta name="theme-color" content="#080808"/>
+  <title>JP Work · ESKA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --red: #c8102e;
+      --red2: #a50d24;
+      --red-glow: rgba(200,16,46,0.28);
+      --bg: #080808;
+      --surface: #111111;
+      --surface2: #161616;
+      --border: #222222;
+      --border2: #1a1a1a;
+      --text: #f0f0f0;
+      --muted: #505050;
+      --gold: #c9a84c;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 80px;
+      overflow-x: hidden;
+    }
+
+```
+/* ── HEADER ── */
+.header {
+  width: 100%;
+  background: #0c0c0c;
+  border-bottom: 2px solid var(--red);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content:'';
+  position:absolute; inset:0;
+  background: repeating-linear-gradient(
+    -45deg, transparent, transparent 16px,
+    rgba(200,16,46,0.03) 16px, rgba(200,16,46,0.03) 17px
+  );
+  pointer-events:none;
+}
+.header::after {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+}
+
+/* greeting bar */
+.greeting-bar {
+  width:100%;
+  background: var(--red);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.greeting-text {
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.92);
+}
+.greeting-text strong { font-weight:700; color:#fff; }
+.greeting-obi {
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.5);
+}
+
+/* logo + title area */
+.header-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 20px 18px;
+  position: relative;
+  gap: 10px;
+}
+
+/* SVG logo — drawn from the image: circle, red disc, kanji, curved text */
+.eska-logo-wrap {
+  width: 90px;
+  height: 90px;
+  filter: drop-shadow(0 4px 16px rgba(200,16,46,0.4));
+}
+
+.header-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 50px;
+  letter-spacing: 0.1em;
+  color: #fff;
+  line-height: 1;
+  position: relative;
+}
+.header-title span { color: var(--red); }
+
+.header-rule {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-rule-line { flex:1; height:1px; background:var(--border); }
+.header-rule-icon { color:var(--red); font-size:12px; }
+
+.header-sub {
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+}
+
+/* quote bar */
+.quote-bar {
+  width: 100%;
+  background: linear-gradient(90deg, #0c0c0c, #111, #0c0c0c);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.quote-bar span { color: var(--red); }
+
+/* ── LAYOUT ── */
+.section { width:100%; max-width:420px; padding:0 16px; }
+.section-label {
+  font-family:'Oswald',sans-serif; font-size:9px; font-weight:500;
+  letter-spacing:0.28em; color:var(--red);
+  margin:22px 0 10px;
+  display:flex; align-items:center; gap:8px;
+}
+.section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ── DAYS ── */
+.days { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+.day-chip {
+  aspect-ratio:1;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border-radius:5px;
+  background:var(--surface); border:1px solid var(--border);
+  color:var(--muted);
+  font-family:'Oswald',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.06em;
+  cursor:pointer; user-select:none; transition:all 0.15s;
+  position:relative; overflow:hidden;
+}
+.day-chip.active {
+  background:var(--red); border-color:var(--red); color:#fff;
+  box-shadow:0 0 16px var(--red-glow);
+}
+.day-chip:active { transform:scale(0.9); }
+
+/* ── CARDS ── */
+.cards { display:flex; flex-direction:column; gap:12px; margin-top:4px; }
+.card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; overflow:hidden;
+  animation:fadeUp 0.2s ease; position:relative;
+}
+.card::before {
+  content:''; position:absolute;
+  left:0; top:0; bottom:0; width:3px;
+  background:var(--red);
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+.card-head {
+  background:var(--surface2); border-bottom:1px solid var(--border);
+  padding:11px 16px 11px 20px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.card-head-left { display:flex; align-items:center; gap:10px; }
+.kyu-dot {
+  width:18px; height:18px; border-radius:50%;
+  background:var(--red); display:flex; align-items:center; justify-content:center;
+  font-size:9px; color:#fff;
+  box-shadow:0 0 8px var(--red-glow);
+}
+.card-day {
+  font-family:'Oswald',sans-serif; font-size:15px; font-weight:600;
+  letter-spacing:0.1em; color:#fff;
+}
+.card-dur {
+  font-family:'Bebas Neue',sans-serif; font-size:24px;
+  color:var(--red); letter-spacing:0.04em;
+}
+
+.card-body { padding:14px 16px 16px 20px; display:flex; flex-direction:column; gap:12px; }
+
+.time-row { display:flex; flex-direction:column; gap:7px; }
+.time-row-top { display:flex; align-items:center; justify-content:space-between; }
+.time-type-label {
+  font-family:'Oswald',sans-serif; font-size:9px; font-weight:500;
+  letter-spacing:0.2em; color:var(--muted); text-transform:uppercase;
+}
+.time-input {
+  background:var(--surface2); border:1px solid var(--border);
+  border-radius:5px; color:#fff;
+  font-family:'Oswald',sans-serif; font-size:20px; font-weight:600;
+  letter-spacing:0.04em;
+  width:108px; text-align:center; padding:5px 8px; outline:none;
+  transition:border-color 0.15s, box-shadow 0.15s;
+}
+.time-input.start-input { color:#ff4d6d; }
+.time-input.end-input   { color:var(--gold); }
+.time-input:focus { border-color:var(--red); box-shadow:0 0 0 2px var(--red-glow); }
+.time-input.end-input:focus { border-color:var(--gold); box-shadow:0 0 0 2px rgba(201,168,76,0.2); }
+
+/* slider */
+.slider-track {
+  position:relative; height:30px;
+  display:flex; align-items:center;
+  touch-action:none; cursor:grab;
+}
+.slider-track:active { cursor:grabbing; }
+.track-bg { position:absolute; left:0; right:0; height:4px; border-radius:2px; background:var(--border2); }
+.track-fill { position:absolute; left:0; height:4px; border-radius:2px; pointer-events:none; }
+.track-thumb {
+  position:absolute; width:26px; height:26px;
+  border-radius:50%; background:#fff;
+  transform:translateX(-50%); pointer-events:none;
+  box-shadow:0 2px 8px rgba(0,0,0,0.7);
+  transition:width 0.1s,height 0.1s;
+}
+.slider-track.dragging .track-thumb { width:30px; height:30px; }
+.card-divider { height:1px; background:var(--border2); margin:0 -4px; }
+
+/* ── NEXT WEEK NOTICE ── */
+.next-week-notice { width:100%; max-width:420px; padding:0 16px; }
+.next-week-inner {
+  background:#0a0a0a; border:1px solid #1a2a1a;
+  border-left:3px solid #22c55e; border-radius:6px;
+  padding:10px 14px;
+  font-family:'Oswald',sans-serif; font-size:11px;
+  letter-spacing:0.1em; color:#3a5a3a;
+}
+.next-week-inner span { color:#22c55e; font-weight:500; }
+
+/* ── TOTALS ── */
+.totals-box { width:100%; max-width:420px; padding:0 16px; }
+.totals-inner {
+  background:var(--surface); border:1px solid var(--border);
+  border-top:3px solid var(--red); border-radius:8px;
+  padding:16px 20px;
+  display:flex; justify-content:space-between; align-items:center;
+  position:relative; overflow:hidden;
+}
+.totals-inner::after {
+  content:'OSS';
+  position:absolute; right:10px; bottom:4px;
+  font-family:'Bebas Neue',sans-serif; font-size:64px;
+  color:rgba(200,16,46,0.06); letter-spacing:0.1em; pointer-events:none;
+}
+.totals-label { font-family:'Oswald',sans-serif; font-size:9px; font-weight:500; letter-spacing:0.22em; color:var(--muted); margin-bottom:4px; }
+.totals-num { font-family:'Bebas Neue',sans-serif; font-size:64px; line-height:1; color:var(--red); }
+.totals-unit { font-size:18px; color:var(--muted); margin-left:4px; vertical-align:middle; }
+.totals-days-num { font-family:'Bebas Neue',sans-serif; font-size:50px; color:#fff; }
+.overtime-tag {
+  display:inline-block;
+  background:#1a0800; border:1px solid #f97316;
+  color:#f97316; font-family:'Oswald',sans-serif;
+  font-size:9px; letter-spacing:0.14em;
+  padding:3px 8px; border-radius:4px; margin-top:6px;
+}
+
+/* ── SUMMARY ── */
+.summary-box { width:100%; max-width:420px; padding:0 16px; }
+.summary-inner { background:var(--surface); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+.summary-head {
+  background:var(--surface2); border-bottom:1px solid var(--border);
+  padding:9px 16px;
+  font-family:'Oswald',sans-serif; font-size:9px; font-weight:500; letter-spacing:0.22em; color:var(--muted);
+}
+.summary-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 16px; border-bottom:1px solid #131313; font-size:13px;
+}
+.summary-row:last-child { border-bottom:none; }
+.summary-day { font-family:'Oswald',sans-serif; font-size:13px; font-weight:500; color:var(--muted); letter-spacing:0.1em; }
+.summary-time { color:var(--text); font-size:12px; }
+.summary-hrs { font-family:'Bebas Neue',sans-serif; font-size:20px; color:var(--red); }
+
+/* ── ACTIONS ── */
+.actions { width:100%; max-width:420px; padding:0 16px; display:flex; flex-direction:column; gap:10px; }
+.btn-main {
+  background:var(--red); border:none; color:#fff;
+  font-family:'Oswald',sans-serif; font-size:14px; font-weight:700;
+  letter-spacing:0.18em; padding:17px 0; border-radius:6px;
+  cursor:pointer; width:100%;
+  transition:background 0.15s,transform 0.12s;
+  text-transform:uppercase;
+  box-shadow:0 4px 24px var(--red-glow);
+  position:relative; overflow:hidden;
+}
+.btn-main::before {
+  content:''; position:absolute; top:0; left:-100%; width:60%; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent);
+  transform:skewX(-20deg); animation:shimmer 3s infinite;
+}
+@keyframes shimmer { 0%{left:-100%} 50%{left:150%} 100%{left:150%} }
+.btn-main:active { transform:scale(0.97); }
+.btn-reset {
+  background:transparent; border:1px solid var(--border); color:var(--muted);
+  font-family:'Oswald',sans-serif; font-size:12px; font-weight:400;
+  letter-spacing:0.14em; padding:12px 0; border-radius:6px;
+  cursor:pointer; width:100%; text-transform:uppercase; transition:all 0.15s;
+}
+.btn-reset:active { border-color:var(--muted); color:#aaa; }
+
+.success-box {
+  background:#0a1a0f; border:1px solid #22c55e; border-radius:6px;
+  padding:14px 20px; text-align:center; color:#22c55e; font-size:14px; font-weight:500;
+}
+.success-sub { font-size:10px; color:var(--muted); margin-top:4px; font-family:'Oswald',sans-serif; letter-spacing:0.12em; }
+
+.hint {
+  font-family:'Oswald',sans-serif; font-size:11px; font-weight:300;
+  letter-spacing:0.24em; color:#1e1e1e; margin-top:36px; text-align:center;
+}
+
+/* ── FOOTER ── */
+.footer {
+  margin-top:36px; display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+.footer-logo-wrap { opacity:0.15; width:50px; height:50px; }
+.footer-text {
+  font-family:'Oswald',sans-serif; font-size:9px; font-weight:300;
+  letter-spacing:0.2em; color:#1a1a1a; text-align:center;
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+  <!-- Greeting bar -->
+  <div class="greeting-bar">
+    <div class="greeting-text">HELLO, <strong>JAMIE</strong> 👋</div>
+    <div class="greeting-obi">OSS</div>
+  </div>
+
+  <!-- Logo + Title -->
+
+  <div class="header-main">
+
+```
+<!-- ESKA Logo SVG - accurate recreation -->
+<div class="eska-logo-wrap">
+  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="90" height="90">
+    <!-- White background circle -->
+    <circle cx="100" cy="100" r="97" fill="white"/>
+    <!-- Thick black outer ring -->
+    <circle cx="100" cy="100" r="97" fill="none" stroke="#111" stroke-width="8"/>
+    <!-- Red disc - large, centered slightly above middle -->
+    <circle cx="100" cy="92" r="68" fill="#c8102e"/>
+    <!-- Subtle highlight on red disc (lighter top-left) -->
+    <ellipse cx="82" cy="72" rx="38" ry="28" fill="#d4341a" opacity="0.4"/>
+    <!-- Kanji across middle of red disc, handwritten serif style -->
+    <text x="56" y="102" font-family="'Noto Serif SC', 'SimSun', serif" font-size="38" fill="#111" text-anchor="middle" font-weight="bold" transform="rotate(-4,56,102)">松</text>
+    <text x="100" y="100" font-family="'Noto Serif SC', 'SimSun', serif" font-size="38" fill="#111" text-anchor="middle" font-weight="bold">濤</text>
+    <text x="145" y="102" font-family="'Noto Serif SC', 'SimSun', serif" font-size="38" fill="#111" text-anchor="middle" font-weight="bold" transform="rotate(4,145,102)">館</text>
+    <!-- Curved text along the bottom arc -->
+    <path id="btm" d="M 18,100 A 82,82 0 0,0 182,100" fill="none"/>
+    <text font-family="Arial Black, Impact, sans-serif" font-size="12.8" font-weight="900" fill="#111" letter-spacing="0.5">
+      <textPath href="#btm" startOffset="50%" text-anchor="middle">EASTERN SHOTOKAN KARATE ASSOCIATION</textPath>
+    </text>
+  </svg>
+</div>
+
+<div class="header-title">JP <span>WORK</span></div>
+<div class="header-rule">
+  <div class="header-rule-line"></div>
+  <div class="header-rule-icon">✦</div>
+  <div class="header-rule-line"></div>
+</div>
+<div class="header-sub">HOURS TRACKER · ESKA NORFOLK</div>
+```
+
+  </div>
+</div>
+
+<!-- QUOTE -->
+
+<div class="quote-bar"><span>OSS</span> · "WHEN I LOST ALL MY EXCUSES, I FOUND ALL MY RESULTS" · <span>OSS</span></div>
+
+<!-- DAYS -->
+
+<div class="section">
+  <div class="section-label">▸ WORK DAYS</div>
+  <div class="days" id="days"></div>
+</div>
+
+<!-- CARDS -->
+
+<div class="section" style="margin-top:16px">
+  <div class="cards" id="cards"></div>
+</div>
+
+<!-- NEXT WEEK NOTICE -->
+
+<div class="next-week-notice" style="margin-top:14px" id="next-week-notice"></div>
+
+<!-- TOTALS -->
+
+<div class="totals-box" style="margin-top:14px" id="totals-box"></div>
+
+<!-- SUMMARY -->
+
+<div class="summary-box" style="margin-top:12px" id="summary-box"></div>
+
+<!-- ACTIONS -->
+
+<div class="actions" style="margin-top:14px" id="actions"></div>
+
+<div class="hint" id="hint">OSS — SELECT A WORK DAY TO BEGIN</div>
+
+<!-- FOOTER -->
+
+<div class="footer" id="footer">
+  <div class="footer-logo-wrap">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="50" height="50">
+      <circle cx="100" cy="100" r="97" fill="white" stroke="#333" stroke-width="8"/>
+      <circle cx="100" cy="92" r="68" fill="#c8102e"/>
+      <text x="56" y="102" font-family="serif" font-size="38" fill="#111" text-anchor="middle" font-weight="bold">松</text>
+      <text x="100" y="100" font-family="serif" font-size="38" fill="#111" text-anchor="middle" font-weight="bold">濤</text>
+      <text x="145" y="102" font-family="serif" font-size="38" fill="#111" text-anchor="middle" font-weight="bold">館</text>
+    </svg>
+  </div>
+  <div class="footer-text">EASTERN SHOTOKAN KARATE ASSOCIATION · EST. 1995</div>
+</div>
+
+<script>
+const DAYS  = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const SHORT = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
+const TOTAL_MINS = 1440;
+
+const state = Object.fromEntries(DAYS.map(d=>[d,{active:false,start:540,end:1020}]));
+
+function timeLabel(m){
+  const h=Math.floor(m/60)%24,mn=m%60;
+  const p=h<12?"am":"pm",dh=h===0?12:h>12?h-12:h;
+  return`${dh}:${String(mn).padStart(2,"0")}${p}`;
+}
+function diffLabel(s,e){
+  const m=e-s,h=Math.floor(m/60),mn=m%60;
+  if(mn===0)return`${h}h`;if(h===0)return`${mn}m`;return`${h}h ${mn}m`;
+}
+function activeDays(){ return DAYS.filter(d=>state[d].active); }
+function totalMins(){ return activeDays().reduce((s,d)=>s+state[d].end-state[d].start,0); }
+function pad(n){ return String(n).padStart(2,"0"); }
+
+function parseTyped(str){
+  str=str.trim().toLowerCase();
+  let m=str.match(/^(\d{1,2}):(\d{2})$/);
+  if(m){const h=parseInt(m[1]),mn=parseInt(m[2]);if(h>=0&&h<24&&mn>=0&&mn<60)return h*60+mn;}
+  m=str.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)$/);
+  if(m){let h=parseInt(m[1]),mn=m[2]?parseInt(m[2]):0;if(m[3]==="pm"&&h!==12)h+=12;if(m[3]==="am"&&h===12)h=0;if(h>=0&&h<24&&mn>=0&&mn<60)return h*60+mn;}
+  return null;
+}
+
+function getNextWeekDate(dayIndex){
+  const today=new Date(),todayIdx=(today.getDay()+6)%7;
+  let daysToNextMon=(7-todayIdx)%7;
+  if(daysToNextMon===0)daysToNextMon=7;
+  const nextMon=new Date(today);
+  nextMon.setDate(today.getDate()+daysToNextMon);
+  const result=new Date(nextMon);
+  result.setDate(nextMon.getDate()+dayIndex);
+  return result;
+}
+
+function nextWeekLabel(){
+  const mon=getNextWeekDate(0),sun=getNextWeekDate(6);
+  const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+  return`${fmt(mon)} – ${fmt(sun)}`;
+}
+
+function toICSDate(date,min){
+  const h=Math.floor(min/60),m=min%60;
+  return`${date.getFullYear()}${pad(date.getMonth()+1)}${pad(date.getDate())}T${pad(h)}${pad(m)}00`;
+}
+function generateICS(){
+  let ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//JP Work ESKA//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  activeDays().forEach((d,i)=>{
+    const idx=DAYS.indexOf(d),date=getNextWeekDate(idx);
+    const uid=`jpwork-${date.getFullYear()}${pad(date.getMonth()+1)}${pad(date.getDate())}-${i}@eska`;
+    ics.push("BEGIN:VEVENT",`UID:${uid}`,
+      `DTSTART:${toICSDate(date,state[d].start)}`,
+      `DTEND:${toICSDate(date,state[d].end)}`,
+      "SUMMARY:JP Work",
+      "DESCRIPTION:ESKA Karate — JP Work shift",
+      "END:VEVENT");
+  });
+  ics.push("END:VCALENDAR");
+  return ics.join("\r\n");
+}
+function addToCalendar(){
+  if(!activeDays().length)return;
+  const blob=new Blob([generateICS()],{type:"text/calendar;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="jp-work.ics";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  document.getElementById("actions").innerHTML=`
+    <div class="success-box">✓ Calendar file downloaded!
+      <div class="success-sub">OPEN FILE TO ADD SHIFTS · WEEK OF ${nextWeekLabel().toUpperCase()}</div>
+    </div>
+    <button class="btn-main" onclick="addToCalendar()">DOWNLOAD AGAIN</button>
+    <button class="btn-reset" onclick="resetAll()">RESET</button>`;
+}
+
+function liveUpdate(day){
+  const el=document.getElementById(`dur-${day}`);
+  if(el)el.textContent=diffLabel(state[day].start,state[day].end);
+  renderTotals();
+}
+
+function makeSlider(day,type){
+  const isStart=type==="start";
+  const fillColor=isStart?"#c8102e":"#c9a84c";
+  const track=document.createElement("div");
+  track.className="slider-track";
+  track.innerHTML=`
+    <div class="track-bg"></div>
+    <div class="track-fill" id="fill-${day}-${type}" style="background:${fillColor}"></div>
+    <div class="track-thumb" id="thumb-${day}-${type}" style="border:3px solid ${fillColor}"></div>`;
+  function updateSliderUI(){
+    const p=(state[day][type]/TOTAL_MINS)*100;
+    document.getElementById(`fill-${day}-${type}`).style.width=`${p}%`;
+    document.getElementById(`thumb-${day}-${type}`).style.left=`${p}%`;
+    const inp=document.getElementById(`inp-${day}-${type}`);
+    if(inp&&document.activeElement!==inp)inp.value=timeLabel(state[day][type]);
+  }
+  function setFromX(clientX){
+    const rect=track.getBoundingClientRect();
+    const p=Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));
+    const mins=Math.round(p*TOTAL_MINS);
+    if(type==="start")state[day].start=Math.min(mins,state[day].end-1);
+    else state[day].end=Math.max(mins,state[day].start+1);
+    updateSliderUI();liveUpdate(day);
+  }
+  let dragging=false;
+  track.addEventListener("touchstart",e=>{e.preventDefault();dragging=true;track.classList.add("dragging");setFromX(e.touches[0].clientX);},{passive:false});
+  track.addEventListener("touchmove",e=>{if(!dragging)return;e.preventDefault();setFromX(e.touches[0].clientX);},{passive:false});
+  track.addEventListener("touchend",()=>{dragging=false;track.classList.remove("dragging");});
+  track.addEventListener("mousedown",e=>{dragging=true;track.classList.add("dragging");setFromX(e.clientX);
+    const mv=e=>{if(dragging)setFromX(e.clientX);};
+    const up=()=>{dragging=false;track.classList.remove("dragging");window.removeEventListener("mousemove",mv);window.removeEventListener("mouseup",up);};
+    window.addEventListener("mousemove",mv);window.addEventListener("mouseup",up);
+  });
+  requestAnimationFrame(updateSliderUI);
+  return{track,updateSliderUI};
+}
+
+function makeCard(day){
+  const card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`
+    <div class="card-head">
+      <div class="card-head-left">
+        <div class="kyu-dot">▸</div>
+        <div class="card-day">${day.toUpperCase()}</div>
+      </div>
+      <div class="card-dur" id="dur-${day}">${diffLabel(state[day].start,state[day].end)}</div>
+    </div>
+    <div class="card-body">
+      <div class="time-row">
+        <div class="time-row-top">
+          <span class="time-type-label">▸ START</span>
+          <input class="time-input start-input" id="inp-${day}-start" value="${timeLabel(state[day].start)}" placeholder="9:00am" inputmode="text"/>
+        </div>
+        <div id="sl-start-${day}"></div>
+      </div>
+      <div class="card-divider"></div>
+      <div class="time-row">
+        <div class="time-row-top">
+          <span class="time-type-label">▸ END</span>
+          <input class="time-input end-input" id="inp-${day}-end" value="${timeLabel(state[day].end)}" placeholder="5:00pm" inputmode="text"/>
+        </div>
+        <div id="sl-end-${day}"></div>
+      </div>
+    </div>`;
+  const{track:st,updateSliderUI:us}=makeSlider(day,"start");
+  const{track:et,updateSliderUI:ue}=makeSlider(day,"end");
+  card.querySelector(`#sl-start-${day}`).appendChild(st);
+  card.querySelector(`#sl-end-${day}`).appendChild(et);
+  function wireInput(type,updateFn){
+    const inp=card.querySelector(`#inp-${day}-${type}`);
+    inp.addEventListener("change",()=>{
+      const parsed=parseTyped(inp.value);
+      if(parsed!==null){
+        if(type==="start")state[day].start=Math.min(parsed,state[day].end-1);
+        else state[day].end=Math.max(parsed,state[day].start+1);
+        inp.value=timeLabel(state[day][type]);
+        updateFn();liveUpdate(day);
+      } else inp.value=timeLabel(state[day][type]);
+    });
+    inp.addEventListener("focus",()=>inp.select());
+  }
+  wireInput("start",us);
+  wireInput("end",ue);
+  return card;
+}
+
+function renderTotals(){
+  const active=activeDays();
+  const totalsBox=document.getElementById("totals-box");
+  const summaryBox=document.getElementById("summary-box");
+  const actionsEl=document.getElementById("actions");
+  const noticeEl=document.getElementById("next-week-notice");
+  if(active.length===0){totalsBox.innerHTML="";summaryBox.innerHTML="";actionsEl.innerHTML="";noticeEl.innerHTML="";return;}
+  noticeEl.innerHTML=`<div class="next-week-inner">📅 Shifts will be added for week of <span>${nextWeekLabel()}</span></div>`;
+  const tm=totalMins(),th=Math.floor(tm/60),tmin=tm%60;
+  const tlabel=tmin===0?`${th}`:`${th}h ${tmin}m`;
+  totalsBox.innerHTML=`
+    <div class="totals-inner">
+      <div>
+        <div class="totals-label">TOTAL HOURS THIS WEEK</div>
+        <div><span class="totals-num">${tlabel}</span>${tmin===0?'<span class="totals-unit">hrs</span>':''}</div>
+        ${th>=40?'<div class="overtime-tag">⚡ OVERTIME: '+(th-40)+'H</div>':""}
+      </div>
+      <div style="text-align:right">
+        <div class="totals-label">DAYS</div>
+        <div class="totals-days-num">${active.length}</div>
+      </div>
+    </div>`;
+  summaryBox.innerHTML=`
+    <div class="summary-inner">
+      <div class="summary-head">▸ WEEK SUMMARY</div>
+      ${active.map(d=>`
+        <div class="summary-row">
+          <span class="summary-day">${d.substring(0,3).toUpperCase()}</span>
+          <span class="summary-time">${timeLabel(state[d].start)} → ${timeLabel(state[d].end)}</span>
+          <span class="summary-hrs">${diffLabel(state[d].start,state[d].end)}</span>
+        </div>`).join("")}
+    </div>`;
+  actionsEl.innerHTML=`
+    <button class="btn-main" onclick="addToCalendar()">▸ ADD TO IPHONE CALENDAR</button>
+    <button class="btn-reset" onclick="resetAll()">RESET</button>`;
+}
+
+function render(){
+  const active=activeDays();
+  document.getElementById("hint").style.display=active.length===0?"block":"none";
+  document.getElementById("days").innerHTML=DAYS.map((d,i)=>
+    `<div class="day-chip ${state[d].active?"active":""}" onclick="toggleDay('${d}')">${SHORT[i]}</div>`
+  ).join("");
+  const cardsEl=document.getElementById("cards");
+  cardsEl.innerHTML="";
+  active.forEach(d=>cardsEl.appendChild(makeCard(d)));
+  renderTotals();
+}
+
+function toggleDay(day){ state[day].active=!state[day].active; render(); }
+function resetAll(){ DAYS.forEach(d=>{state[d].active=false;state[d].start=540;state[d].end=1020;}); render(); }
+
+render();
+</script>
+
+</body>
+</html>
